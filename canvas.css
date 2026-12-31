@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+
+.sc-shell {
+  font-family: var(--mardo-font);
+  color: var(--mardo-text);
+  background: var(--mardo-background);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 460px;
+  width: 100%;
+  user-select: none;
+}
+
+.sc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--mardo-panel);
+  border-bottom: 1px solid var(--mardo-border);
+  flex-shrink: 0;
+}
+
+.sc-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-btn {
+  font-family: var(--mardo-font);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mardo-text);
+  background: var(--mardo-background);
+  border: 1px solid var(--mardo-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.sc-btn:hover {
+  border-color: var(--mardo-accent);
+}
+
+.sc-btn.active {
+  background: var(--mardo-accent);
+  border-color: var(--mardo-accent);
+  color: var(--mardo-background);
+}
+
+.sc-status {
+  font-size: 12px;
+  color: var(--mardo-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-stage-wrap {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  background-color: var(--mardo-background);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--mardo-border) 75%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.sc-stage {
+  position: relative;
+  min-width: 1200px;
+  min-height: 800px;
+}
+
+.sc-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sc-edge-line {
+  fill: none;
+  stroke: var(--mardo-muted);
+  stroke-width: 2;
+  transition: stroke 120ms ease;
+}
+
+.sc-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.sc-edge-group:hover .sc-edge-line {
+  stroke: var(--mardo-error);
+  stroke-width: 2.5;
+}
+
+.sc-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--mardo-panel);
+  border: 1.5px solid var(--mardo-border);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.sc-card.sc-color-accent {
+  border-top: 3px solid var(--mardo-accent);
+}
+.sc-card.sc-color-info {
+  border-top: 3px solid var(--mardo-info);
+}
+.sc-card.sc-color-success {
+  border-top: 3px solid var(--mardo-success);
+}
+.sc-card.sc-color-warning {
+  border-top: 3px solid var(--mardo-warning);
+}
+.sc-card.sc-color-error {
+  border-top: 3px solid var(--mardo-error);
+}
+
+.sc-card.connect-source {
+  outline: 2px solid var(--mardo-accent);
+  outline-offset: 2px;
+}
+
+.sc-card.dragging {
+  opacity: 0.94;
+  z-index: 50;
+}
+
+.sc-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mardo-border) 60%, transparent);
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.sc-card.dragging .sc-card-bar {
+  cursor: grabbing;
+}
+
+.sc-color-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sc-card.sc-color-accent .sc-color-dot {
+  background: var(--mardo-accent);
+}
+.sc-card.sc-color-info .sc-color-dot {
+  background: var(--mardo-info);
+}
+.sc-card.sc-color-success .sc-color-dot {
+  background: var(--mardo-success);
+}
+.sc-card.sc-color-warning .sc-color-dot {
+  background: var(--mardo-warning);
+}
+.sc-card.sc-color-error .sc-color-dot {
+  background: var(--mardo-error);
+}
+
+.sc-card-title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mardo-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mardo-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  user-select: text;
+}
+
+.sc-card-del {
+  background: none;
+  border: none;
+  color: var(--mardo-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.sc-card-del:hover {
+  color: var(--mardo-error);
+  background: color-mix(in srgb, var(--mardo-error) 14%, transparent);
+}
+
+.sc-card-body {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--mardo-text);
+  font-family: var(--mardo-font);
+  font-size: 12.5px;
+  line-height: 1.45;
+  user-select: text;
+}
+
+.sc-card-body::placeholder {
+  color: var(--mardo-muted);
+  opacity: 0.7;
+}
+
+.sc-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--mardo-border) 50%);
+  opacity: 0.65;
+}
+
+.sc-empty {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--mardo-muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.sc-group {
+  background: color-mix(in srgb, var(--mardo-panel) 34%, transparent);
+  box-shadow: none;
+}
+.sc-fixed .sc-card-title {
+  pointer-events: none;
+  letter-spacing: 0.07em;
+}
+.sc-label {
+  paint-order: stroke;
+  stroke: var(--mardo-background);
+  stroke-width: 4;
+  font-size: 13px;
+  pointer-events: all;
+  cursor: pointer;
+}
+.sc-inspector:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+  padding: 12px;
+  background: var(--mardo-panel);
+}
+.sc-inspector label {
+  display: grid;
+  gap: 3px;
+  color: var(--mardo-muted);
+  font-size: 11px;
+}
+.sc-inspector input, .sc-inspector select {
+  color: var(--mardo-text);
+  background: var(--mardo-background);
+  border: 1px solid var(--mardo-border);
+  padding: 4px;
+  border-radius: 4px;
+}
+.sc-tools {
+  flex-wrap: wrap;
+}
+.sc-card-bar, .sc-resize {
+  touch-action: none;
+}
+.sc-card-body {
+  min-height: 0;
+}

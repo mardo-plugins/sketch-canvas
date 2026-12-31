@@ -1,0 +1,49 @@
+{
+  "api": 1,
+  "minMardo": "1.2.8",
+  "id": "mardo.sketch-canvas",
+  "name": "Sketch Canvas",
+  "version": "0.9.0",
+  "description": "Edit JSON Canvas 1.0 files and legacy mardo-canvas Markdown blocks using cards, groups and labeled connectors.",
+  "main": "main.js",
+  "scope": "editor",
+  "documents": [
+    "*.canvas",
+    "*.md",
+    "*.markdown",
+    "*.mdown"
+  ],
+  "permissions": ["edit", "clipboard"],
+  "commands": [
+    {
+      "id": "toggle-canvas",
+      "title": "Toggle Visual Whiteboard View"
+    },
+    {
+      "id": "add-node",
+      "title": "Add Whiteboard Card"
+    },
+    {
+      "id": "add-file",
+      "title": "Add Canvas File"
+    },
+    {
+      "id": "add-link",
+      "title": "Add Canvas Link"
+    },
+    {
+      "id": "add-group",
+      "title": "Add Canvas Group"
+    },
+    {"id": "layout-grid", "title": "Canvas · Arrange as grid"},
+    {"id": "layout-tree", "title": "Canvas · Arrange as tree"},
+    {"id": "layout-force", "title": "Canvas · Arrange by connection strength"},
+    {"id": "layout-swimlane", "title": "Canvas · Arrange in color lanes"},
+    {"id": "inspect", "title": "Canvas · Find cycles and isolated cards"},
+    {"id": "copy-svg", "title": "Canvas · Copy SVG"},
+    {"id": "copy-outline", "title": "Canvas · Copy Markdown outline"},
+    {"id": "merge-outline", "title": "Canvas · Merge selected outline or clipboard"},
+    {"id": "copy-json", "title": "Canvas · Copy JSON Canvas 1.0"},
+    {"id": "paste-json", "title": "Canvas · Insert clipboard JSON as a new board"}
+  ]
+}
